@@ -24,7 +24,6 @@ generators. Example: enable GitHub workflow generation under a shell:
 github = {
   enable = true;
   workflows = {
-    commands.enable = true;
     cleanup.enable = true;
     integration.enable = true;
     release.enable = true;
