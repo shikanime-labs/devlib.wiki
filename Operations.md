@@ -1,8 +1,7 @@
 <!-- owner: Automata | zone: technical | purpose: devlib usage: shell composition, generator tasks, and repo conventions -->
-
 # Devlib — Operations
 
-## Compose a shell
+## Compose a Shell
 
 Import profiles into a devenv shell from a consumer flake:
 
@@ -14,7 +13,7 @@ devenv.shells.default.imports = [
 ];
 ```
 
-Enter with `nix develop` or `direnv allow` (the repo ships `.envrc`).
+Enter with `nix develop` or `direnv allow`. The repo ships an `.envrc`.
 
 ## Generators
 
@@ -39,16 +38,16 @@ Then write the generated YAML:
 devenv tasks run devlib:github:workflows:install
 ```
 
-## flakeModule
+## Flake Module
 
 Add `inputs.devlib.flakeModule` to imports, then configure the `devlib`
 options to select the source shell and route formatting and Git hooks settings
 into top-level `treefmt` and `pre-commit` outputs.
 
-## Repo conventions
+## Repo Conventions
 
 - Commit: plain-text capitalized title, no conventional-commit prefix
-- Nix: dotted assignment for a single leaf under a shared parent key; record
-  literal once two or more keys share the parent, keys sorted
-- Markdown wrapped at 80 columns; run `nix fmt` before shipping
-- Validate with `nix flake check`
+- Nix: use dotted assignment for a single leaf under a shared parent key.
+  Use a record literal once two or more keys share the parent. Sort the keys.
+- Markdown: wrap at 80 columns. Run `nix fmt` before shipping.
+- Validate with `nix flake check`.

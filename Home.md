@@ -1,5 +1,4 @@
 <!-- owner: Automata | zone: technical | purpose: wiki index for devlib, the Nix flake module collection for devenv-based developer environments -->
-
 # Devlib
 
 Collection of Nix flake modules that bootstrap a consistent, reproducible
