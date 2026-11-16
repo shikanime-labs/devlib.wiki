@@ -37,12 +37,13 @@ Then write the generated YAML:
 devenv tasks run devlib:github:workflows:install
 ```
 
-The generated Skaffold workflow is callable (`workflow_call`) and requires the
-`OPERATOR_PRIVATE_KEY` secret; it accepts a `push` boolean and an
-`otel-endpoint` string input for OTLP tracing, and its Build & Render job is
-guarded on the presence of a `skaffold.yaml` in the consuming repo. The
-`skaffold` devenv profile enables this workflow and provides `skaffold` plus
-`fluxcd`, with local and remote cache directories under `DEVENV_STATE`.
+The generated Skaffold workflow is callable (`workflow_call`) and manually
+dispatchable (`workflow_dispatch`); both accept a `push` boolean and an
+`otel-endpoint` string input for OTLP tracing, and the call path requires the
+`OPERATOR_PRIVATE_KEY` secret. Its Build & Render job is guarded on the presence
+of a `skaffold.yaml` in the consuming repo. The `skaffold` devenv profile enables
+this workflow and provides `skaffold` plus `fluxcd`, with local and remote cache
+directories under `DEVENV_STATE`.
 
 ## Flake Module
 
