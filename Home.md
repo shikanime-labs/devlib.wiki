@@ -8,3 +8,4 @@ developer experience using `devenv`, `git-hooks`, and `treefmt`.
 
 - [Architecture](Architecture) — module layout and what the flake exports
 - [Operations](Operations) — composition, generators, and day-to-day usage
+- [Maintenance](Maintenance) — renovate, formatting gates, and bot PR policy
