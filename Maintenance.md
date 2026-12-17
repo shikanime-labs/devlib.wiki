@@ -8,5 +8,6 @@ and the branch protection detail.
 
 Shape in one line: Renovate drives flake-input updates from the live config
 (no `postUpgradeTasks` block since #470), formatting is enforced by
-devlib-wired treefmt and git-hooks locally and `nix flake check` in CI, and
+devlib-wired treefmt and git-hooks locally, commit messages by the `gitlint`
+hook from `pkgs/gitlint-shikanime`, and `nix flake check` in CI, and
 bot-authored PRs are led by the reviewer per AGENTS.md.

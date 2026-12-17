@@ -1,4 +1,4 @@
-<!-- owner: Automata | zone: technical | purpose: devlib usage: shell composition, generator tasks, and repo conventions -->
+<!-- owner: Automata | zone: technical | purpose: devlib usage: shell composition, generator options, and repo conventions -->
 # Devlib — Operations
 
 ## Compose a Shell
@@ -17,33 +17,16 @@ Enter with `nix develop` or `direnv allow`. The repo ships an `.envrc`.
 
 ## Generators
 
-Most profiles import a shared base enabling formatting, Git hooks, and
-generators. Example: enable GitHub workflow generation under a shell:
+Most profiles import a shared base that enables formatting, Git hooks, and the
+generator integrations: `air`, `buf`, `ghstack`, `gitignore`, `sops`. The `git`
+profile adds the `gitlint` commit hook, whose rules come from
+`pkgs/gitlint-shikanime`.
 
-```nix
-github = {
-  enable = true;
-  workflows = {
-    integration.enable = true;
-    release.enable = true;
-    skaffold.enable = true;
-  };
-};
-```
+GitHub workflows are hand-authored in `.github/workflows/`; devlib ships no
+workflow generator and no install task for them.
 
-Then write the generated YAML:
-
-```bash
-devenv tasks run devlib:github:workflows:install
-```
-
-The generated Skaffold workflow is callable (`workflow_call`) and manually
-dispatchable (`workflow_dispatch`); both accept a `push` boolean and an
-`otel-endpoint` string input for OTLP tracing, and the call path requires the
-`OPERATOR_PRIVATE_KEY` secret. Its Build & Render job is guarded on the presence
-of a `skaffold.yaml` in the consuming repo. The `skaffold` devenv profile enables
-this workflow and provides `skaffold` plus `fluxcd`, with local and remote cache
-directories under `DEVENV_STATE`.
+The `skaffold` devenv profile provides `skaffold` plus `fluxcd`, with local and
+remote cache directories under `DEVENV_STATE`.
 
 ## Flake Module
 
